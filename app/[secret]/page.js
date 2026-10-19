@@ -7,10 +7,16 @@ export const dynamic = 'force-dynamic'
 
 export default async function Home() {
   const { data, error } = await db()
-    .from('lettres')
-    .select('id, titre, date_lettre, ouverte_le')
-    .order('date_lettre', { ascending: false })
+  .from('lettres')
+  .select('id,titre,date_lettre,ouverte_le')
+  .order('date_lettre', { ascending: false })
 
+console.log('SUPABASE PUBLIC READ:', {
+  data,
+  error: error
+    ? { message: error.message, code: error.code }
+    : null,
+})
   if (error) {
     console.error('Erreur Supabase sur la page publique :', error)
   } else {
