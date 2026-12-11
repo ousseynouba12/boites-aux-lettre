@@ -1,7 +1,8 @@
 import { db } from '@/lib/db'
 import Boite from './Boite'
 
-export const dynamic = 'force-dynamic' // toujours relire le tableau
+export const dynamic = 'force-dynamic'
+export const fetchCache = 'force-no-store'
 
 export default async function Home() {
   const { data } = await db()
